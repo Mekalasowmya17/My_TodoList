@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | My Tasks</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <a href="#" class="brand">
+                <span class="brand-icon">✓</span>
+                <span>TaskFlow</span>
+            </a>
+
+            <p class="nav-heading">WORKSPACE</p>
+
+            <nav class="navigation">
+                <button class="nav-link active" data-filter="all">
+                    <span>▦</span> All Tasks
+                </button>
+                <button class="nav-link" data-filter="pending">
+                    <span>◷</span> Pending
+                </button>
+                <button class="nav-link" data-filter="completed">
+                    <span>✓</span> Completed
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="mini-card">
+                    <span class="mini-icon">✦</span>
+                    <h3>Keep going!</h3>
+                    <p>Small steps lead to big results.</p>
+                </div>
+                <p class="sidebar-footer">Made for your everyday goals 💜</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+                    <h1>My Tasks <span class="wave">✦</span></h1>
+                    <p class="subtitle" id="todayText">Make today count.</p>
+                </div>
+                <div class="profile">
+                    <div class="avatar">S</div>
+                    <div>
+                        <strong>My Workspace</strong>
+                        <span>Personal planner</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Tasks</span>
+                        <span class="stat-icon purple">▦</span>
+                    </div>
+                    <h2 id="totalCount">0</h2>
+                    <p>Tasks in your list</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Completed</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+                    <h2 id="completedCount">0</h2>
+                    <p>Tasks finished</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Pending</span>
+                        <span class="stat-icon orange">◷</span>
+                    </div>
+                    <h2 id="pendingCount">0</h2>
+                    <p>Tasks to work on</p>
+                </article>
+            </section>
+
+            <section class="progress-card">
+                <div class="progress-heading">
+                    <div>
+                        <h2>Daily progress</h2>
+                        <p>Every completed task is a win.</p>
+                    </div>
+                    <strong id="progressPercent">0%</strong>
+                </div>
+                <div
+                    class="progress-track"
+                    id="progressTrack"
+                    role="progressbar"
+                    aria-label="Task completion progress"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                >
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-caption" id="progressCaption">
+                    Let's get started!
+                </p>
+            </section>
+
+            <section class="tasks-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>My task list</h2>
+                        <p>Plan it. Do it. Check it off.</p>
+                    </div>
+                    <label class="search-box">
+                        <span>⌕</span>
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search tasks..."
+                            aria-label="Search tasks"
+                        >
+                    </label>
+                </div>
+
+                <form id="taskForm" class="task-form">
+                    <div class="field task-name-field">
+                        <label for="taskInput">Task name</label>
+                        <input
+                            type="text"
+                            id="taskInput"
+                            placeholder="What do you want to accomplish?"
+                            maxlength="120"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="dueDate">Due date</label>
+                        <input type="date" id="dueDate">
+                    </div>
+
+                    <div class="field">
+                        <label for="priority">Priority</label>
+                        <select id="priority">
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="add-button">
+                        <span>+</span> Add Task
+                    </button>
+                </form>
+
+                <div class="task-toolbar">
+                    <div class="filter-tabs" aria-label="Filter tasks">
+                        <button class="filter-tab active" data-filter="all">
+                            All
+                        </button>
+                        <button class="filter-tab" data-filter="pending">
+                            Pending
+                        </button>
+                        <button class="filter-tab" data-filter="completed">
+                            Completed
+                        </button>
+                    </div>
+                    <span id="visibleCount" class="visible-count">0 tasks</span>
+                </div>
+
+                <div id="taskList" class="task-list" aria-live="polite"></div>
+
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-illustration">✦</div>
+                    <h3 id="emptyTitle">Your space is ready!</h3>
+                    <p id="emptyMessage">
+                        Add your first task above and make today productive.
+                    </p>
+                </div>
+            </section>
+
+            <footer class="page-footer">
+                <span>TaskFlow</span>
+                <span>Your goals, one task at a time 💜</span>
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
